@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Dish</title>
+<style>
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Bench Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0f1615; --panel:rgba(28,44,41,.90); --line:rgba(54,82,75,.95); --gold:#f2c66d; --gold-hi:#f5cd86; --copper:#e0a458; --agar:#e8e0c6; --mint:#9ad8c8; --text:#f3ecd8; --muted:#a7b9ad; --dim:#6f847a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(154,216,200,.14), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(242,198,109,.09), transparent 65%), linear-gradient(180deg,#0c1312,#1b2d29 55%,#0c1312); color:var(--text); font-family:"Bench Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(12,19,18,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Bench Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--mint); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:var(--agar); }
+  .lede { font-size:18px; color:#dfe6d8; margin:0 0 24px; }
+  .contact { border:1px solid rgba(242,198,109,.6); background:linear-gradient(135deg, rgba(242,198,109,.11), rgba(28,44,41,.88)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Bench Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:var(--agar); padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#dfe6d8; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#dfe6d8; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  code { font-family:"Bench Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--gold-hi); background:rgba(242,198,109,.08); padding:1px 5px; border:1px solid rgba(242,198,109,.18); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#eef1e2; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Dish icon"><span>THE DISH<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Drop a culture. Stop the spread. Clear the plate.</h1>
+  <p class="lede">The Dish is a solo offline grid puzzle. If a plate looks stuck or a drop will not land, start here. Almost every answer is on the culture card under the plate or in HOW TO PLAY.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the plate number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I play a plate?</h2>
+    <p>Each plate is a grid of agar, sealed walls and wild coral blooms. Teal slashed cells are inhibited zones. Tap any non-wall, non-inhibited cell to drop that plate's house culture. Every non-wall cell in the culture footprint becomes inhibited for good, and every bloom inside the footprint is cleared. A drop is legal only if its footprint touches at least one bloom.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What happens after a drop?</h2>
+    <p>If any bloom remains on the plate, each remaining bloom spreads into every orthogonally adjacent empty agar cell at the same time. Blooms never enter walls or inhibited cells, and blooms do not spread into cells that were just inhibited. If the drop cleared the last bloom, the plate is CLEARED and stops spreading.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>What is the drop budget and par?</h2>
+    <p>Every plate has an optimal par and a budget of par plus four drops. The top bar shows DROPS used out of budget and PAR. If the budget reaches zero before the plate is clear, the dish spoils; tap UNDO to lift the last drop or RESTART for a fresh plate. Neither costs anything.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What is the difference between CLEAN PLATE, STEADY PLATE and FULL PLATE?</h2>
+    <p>Clearing a plate in exactly par drops earns CLEAN PLATE. Clearing within two drops over par earns STEADY PLATE. Clearing with any remaining budget earns FULL PLATE. You can replay any plate from its cleared view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>How many plates, chapters and cultures are there?</h2>
+    <p>There are 90 campaign plates across six chapters of fifteen: <b>The Agar Bench</b> (4x4), <b>The Cross Streak</b> (5x5), <b>The Fork Line</b> (5x5), <b>The Comb Rake</b> (6x6), <b>The Standing Post</b> (6x6) and <b>The Sealed Plate</b> (6x6). The eight house cultures are <b>The Larder Pin</b>, <b>The Cross Streak</b>, <b>The Fork Line</b>, <b>The Comb Rake</b>, <b>The Standing Post</b>, <b>The Sealed Tile</b>, <b>The Corner Hook</b> and <b>The Corner Wedge</b>.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does the Strain Codex do?</h2>
+    <p>Clearing any campaign or daily plate with a culture brings that culture into the larder and unlocks its strain file in the Strain Codex. A strain file shows the exact footprint in a five-by-five diagram, the bench name, the footprint cell count and a short field note. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>What is the Daily Dish?</h2>
+    <p>One seeded five-by-five plate for each calendar date, the same for every player. The 366 dates include February 29. It uses its own culture and solution. Closing it stores your rating on that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>Are these real organisms or real laboratory rules?</h2>
+    <p>No. Every culture, bench, plate, dish and kitchen rule in The Dish is original fiction written for the game. The cultures are made-up puzzle pieces, and the game is not advice about food, health or medicine. No real laboratory, company, person, event or document is referenced.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Dish is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch the synthesized sound effects on or off in SETTINGS.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Accessibility and readability</h2>
+    <p>Every cell state is readable without colour alone: coral blooms are filled circles with a dark ring and highlight, inhibited cells carry diagonal slashes, walls are dark squares with a bright slash, and the marker cell is a cream ring and dot. The culture card always shows the footprint shape and its cell count, and the HOW TO PLAY manual includes a shape legend. Sound is optional. The layout reflows for tall phones and tablets.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>I think a plate cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign plate and daily dish is generated with a stored solution and independently re-checked by a separate breadth-first solver, and the rule engine is re-checked by more than 25,000 automated assertions before each build; the full 90-plate campaign is also cleared end-to-end in the automated UI test. If a plate looks impossible, first tap RESTART to reset it, and read the culture card footprint. If it still fails, email the plate number (or daily date), a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Dish / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

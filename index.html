@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Dish - a calm colony-inhibition grid puzzle for iPhone and iPad. Drop eight house cultures onto a living plate of agar, stop every wild bloom before the drop budget runs out, and clear ninety plates across six chapters. Offline, premium, no ads, no in-app purchases.">
+<title>The Dish - A Colony Inhibition Puzzle</title>
+<style>
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Bench Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Bench Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0f1615; --bg2:#1b2d29; --panel:rgba(28,44,41,.90); --panel2:rgba(38,60,55,.84); --line:rgba(54,82,75,.95);
+    --gold:#f2c66d; --gold-hi:#f5cd86; --copper:#e0a458; --agar:#e8e0c6; --mint:#9ad8c8; --red:#d6644c; --wall:#586978; --text:#f3ecd8; --muted:#a7b9ad; --dim:#6f847a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Bench Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(760px 520px at 84% 0%, rgba(154,216,200,.14), transparent 64%),
+    radial-gradient(680px 520px at 4% 26%, rgba(242,198,109,.10), transparent 66%),
+    radial-gradient(880px 620px at 50% 96%, rgba(63,143,134,.16), transparent 68%),
+    linear-gradient(180deg, #0c1312 0%, #1b2d29 52%, #0c1312 100%); }
+  .bench { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.40; background-image:
+    repeating-linear-gradient(180deg, rgba(154,216,200,.06) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(154,216,200,.05) 0 1px, transparent 1px 64px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(12,19,18,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Bench Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(154,216,200,.22); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--mint); font-weight:400; font-family:"Bench Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Bench Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding:70px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--copper); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.6vw,108px); line-height:.86; letter-spacing:.005em; font-weight:900; color:var(--agar); text-shadow:0 0 36px rgba(242,198,109,.18); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--copper); }
+  .alert-line i { width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 12px var(--red); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:600px; color:#dfe6d8; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(28,44,41,.80); padding:5px 12px; font-family:"Bench Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#eef1e2; }
+  .chips li.c { border-color:rgba(242,198,109,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(214,100,76,.72); color:#f0a48f; } .chips li.a { border-color:rgba(154,216,200,.62); color:var(--mint); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Bench Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#16201d; border-color:var(--gold); box-shadow:0 0 26px rgba(242,198,109,.18); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(242,198,109,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Bench Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -6%; background:radial-gradient(circle, rgba(154,216,200,.20), rgba(242,198,109,.10) 56%, transparent 72%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:16px; border:1px solid rgba(242,198,109,.58); box-shadow:0 0 0 1px rgba(154,216,200,.24), 0 22px 54px rgba(0,0,0,.66); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(154,216,200,.66); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:var(--agar); }
+  .section-head p { margin:0; color:var(--muted); max-width:840px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#dfe6d8; font-size:15px; }
+  .loop .num { font-family:"Bench Mono",monospace; display:inline-block; padding:2px 7px; color:#16201d; background:var(--mint); font-size:13px; margin-bottom:10px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:var(--agar); }
+  .copy p { color:#dfe6d8; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#dfe6d8; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Bench Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(242,198,109,.58); background:linear-gradient(180deg, rgba(38,60,55,.96), rgba(12,19,18,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(154,216,200,.10); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(12,19,18,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Bench Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .chapter b { display:block; color:var(--agar); font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--red); } .chapter.c3 { border-top:2px solid var(--mint); }
+  .chapter.c4 { border-top:2px solid var(--copper); } .chapter.c5 { border-top:2px solid #c59b6d; } .chapter.c6 { border-top:2px solid #7fb2c9; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(28,44,41,.74); }
+  .stat b { display:block; font-family:"Bench Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Bench Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(28,44,41,.78); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(154,216,200,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Bench Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#dfe6d8; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--mint); } .modes .panel:nth-child(3)::before { background:var(--red); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:680px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#eef1e2; font-weight:600; }
+  code { font-family:"Bench Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--gold-hi); background:rgba(242,198,109,.08); padding:1px 5px; border:1px solid rgba(242,198,109,.18); }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="bench"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Dish icon"><span>THE DISH<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily dish</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 06</div>
+    <h1 class="title">THE<span>DISH</span></h1>
+    <div class="alert-line"><i></i>ONE CLEAN PLATE - EIGHT HOUSE CULTURES - NINETY PLATES</div>
+    <p class="lede">A living plate of agar, sealed walls and wild coral blooms. Each drop of a house culture inhibits every non-wall cell in its footprint for good, then every surviving bloom spreads one step into open agar. Stop the spread and clear the plate before the drop budget runs out.</p>
+    <ul class="chips"><li class="c">90 plates</li><li class="r">6 chapters</li><li class="a">8 house cultures</li><li>366 daily dishes</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the plates</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Plate 1 fresh: a 4x4 agar grid with two coral blooms and one sealed wall">
+    <img class="shift" src="web/shots/shot-04.jpg" alt="Plate 4 solved with a clean plate overlay after two drops">
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Inhibit a footprint. Survive the spread. Clear the plate.</h2><p>Every plate is a small grid. Coral circles are wild blooms, teal slashed cells are inhibited zones, dark squares are sealed walls. A drop is legal only when its footprint touches at least one bloom. Nothing is timed and no move is random.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Drop a house culture</h3><p>Tap an open cell to drop the plate's culture. Every non-wall cell in its footprint becomes inhibited for good, and any bloom inside the footprint is cleared. The footprint shape changes by chapter, from a five-cell pin to a full three-by-three tile.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Watch the bloom spread</h3><p>If any bloom remains, each bloom spreads into every orthogonally empty neighbour at once. Walls and inhibited cells stop the spread. Find the footprint that locks the plate down while clearing more blooms than the step can regrow.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Clear it before the budget ends</h3><p>Each plate allows four drops beyond par. Match par for CLEAN PLATE, finish within two extra drops for STEADY PLATE, or close with any remaining budget for FULL PLATE. UNDO lifts the last drop and RESTART brings a fresh plate at any time.</p></div>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign plates</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>House cultures</span></div><div class="stat"><b>366</b><span>Daily dishes</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a four-by-four starter plate to a six-by-six sealed dish.</h2><p>Each chapter holds fifteen plates and introduces a new house culture. Early plates teach the footprint and the spread. Later plates add sealed walls, tighter budgets and a final chapter that rotates through the three late cultures.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 PLATES / 4x4</span><b>The Agar Bench</b><small>First plates. Small hands, clear rings.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 PLATES / 5x5</span><b>The Cross Streak</b><small>Diagonal cuts across a crowded dish.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 PLATES / 5x5</span><b>The Fork Line</b><small>Three arms and one blind side.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 PLATES / 6x6</span><b>The Comb Rake</b><small>Long rows, close quarters.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 PLATES / 6x6</span><b>The Standing Post</b><small>Columns hold the line.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 PLATES / 6x6</span><b>The Sealed Plate</b><small>Three late cultures close the kitchen.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A kitchen bench that fits in one hand.</h2><p>Deep bench green, warm ceramic agar and clean flat shapes. Every screen is drawn live at device resolution: a plate rim, coral blooms with dark rings, teal inhibited slashes and a drop marker, plus shape-based legend icons so nothing depends on colour alone.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Dish title screen"><figcaption>The Dish / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Plate 1 fresh on the agar bench"><figcaption>Plate 1 / fresh</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Plate 4 after one drop with inhibited zones and new growth"><figcaption>Plate 4 / one drop in</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Plate 4 cleared with a clean plate rating"><figcaption>Clean plate / par in two</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter II plate 16 with the cross streak footprint"><figcaption>Chapter II / The Cross Streak</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter IV plate 46 on a six by six board"><figcaption>Chapter IV / The Comb Rake</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final plate 90 on a six by six board"><figcaption>Plate 90 / The Sealed Plate</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="The Pass ledger chapter selection"><figcaption>The Pass / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="How to Play manual"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Strain Codex showing unlocked house cultures"><figcaption>Strain Codex / eight cultures</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="Strain file for The Sealed Tile"><figcaption>Strain file / The Sealed Tile</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily dish for 30 December"><figcaption>Daily dish / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily dish</div>
+    <h3>One fresh plate on the bench every day.</h3>
+    <p>Each calendar date selects its own five-by-five plate, culture and solution from a fixed seed, so every player gets the same dish on the same day. The 366 dates include February 29. There is no streak to lose and no timer to beat.</p>
+    <ul><li><b>Strain Codex:</b> eight original house cultures, each with a footprint, a bench name and a short field note. Solving any plate with a culture brings it into the larder.</li><li><b>CLEAN PLATE, STEADY PLATE or FULL PLATE:</b> match par for the clean mark, finish within two extra drops for steady, or close the dish with the remaining budget. Every plate can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Drops, growth, clears and the solved chime are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily dish screen for 30 December"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for the hand</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>Every rule is visible</h3><p>A legal drop must touch at least one bloom. The culture card under the plate shows its exact five-by-five footprint, its bench line and the number of cells it covers, so you never have to remember a shape from another screen.</p><small>Footprint shapes: pin, cross streak, fork, comb, post, sealed tile, corner hook and corner wedge.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every plate gives four drops beyond its optimal par. If the dish spoils, UNDO lifts the last drop and RESTART resets the plate to its starting agar. Nothing is lost and no plate is ever locked out.</p><small>Every campaign plate and daily dish is verified by an independent solver.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 campaign plates, 366 daily dishes and eight strain files are on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All cultures, benches, dishes and rules are original fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The plate is set. Clear every bloom.</h2><p>No real laboratories, dishes or organisms appear in The Dish. Just ninety fictional agar plates, eight house cultures and one quiet kitchen bench waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Dish / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
