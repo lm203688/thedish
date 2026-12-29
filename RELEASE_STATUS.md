@@ -15,11 +15,11 @@ Last updated: 2026-12-30
 | Web gallery | DONE | `web/shots/shot-01..12.jpg` |
 | Contact sheet | DONE | `docs/contact_sheet.png` inspected at 360x640 |
 | Pages bundle | DONE | `index.html`, `privacy.html`, `support.html`; `tools/check_pages.py` PASS (3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures, export preset, docs) |
-| CI workflow | DONE (local file) | `.github/workflows/ci.yml` written; not yet run on GitHub |
+| CI workflow | DONE | `.github/workflows/ci.yml` ran green on GitHub: thedish-ci run 52624081688, conclusion success, head 6199a3da0911 |
 | GDD and M2 retrospective | DONE | `docs/GDD.md` with formal rules, evidence, difficulty review, M2 retrospective, open hypotheses |
 | Metadata draft | DONE | `docs/APP_STORE_METADATA_DRAFT.md`; draft counts name 24, subtitle 22, promo 157, description 2,961, keywords 81 |
-| GitHub repository | PENDING | not yet created or pushed |
-| GitHub Pages | PENDING | planned https://lm203688.github.io/thedish/ , /privacy.html , /support.html |
+| GitHub repository | DONE | https://github.com/lm203688/thedish public, 107 files, commit 6199a3da09119ad5be2eddc6051ea09c761dd4e2 |
+| GitHub Pages | DONE | https://lm203688.github.io/thedish/ , /privacy.html , /support.html , /web/shots/shot-01.jpg and /web/icon.png all HTTP 200; pages build run 52624073509 success |
 | ASC app record | PENDING | planned bundle `com.lixing.compileerrorsthedish`; SKU `thedish-ios-001` |
 | Metadata / screenshots / price / privacy / availability / age | PENDING | target USD 3.99, Data Not Collected, 175 territories with only CHN off, age questionnaire to be answered truthfully |
 | Xcode 27 / iOS 27 archive upload | PENDING | workflow template `followdeck-ios/.github/workflows/threepages-ios-archive.yml` |
@@ -29,8 +29,7 @@ Last updated: 2026-12-30
 
 ## Next actions
 
-1. Run `python tools/check_pages.py` after docs are finalized; fix any guard failure.
-2. Initialize the git repository and push as `lm203688/thedish`, enable GitHub Pages, verify all three URLs return 200 and CI is green.
-3. Create the ASC bundle ID and app record, fill metadata (read back stored lengths), price USD 3.99, availability excluding CHN, App Privacy Data Not Collected, age questionnaire truthfully, upload 8 iPhone + 6 iPad screenshots.
-4. Archive with Xcode 27 / iOS 27 SDK via GitHub Actions, poll build to VALID, bind to version 1.0, record and attach the complete-flow review video, finalize review notes, submit for review.
-5. On READY_FOR_SALE share https://apps.apple.com/app/id pending and run the Windows local backup into `TheDish`; append the final ship record and postmortem to `docs/GDD.md` section 12 and refresh the postmortem with real ASC data when available.
+1. DONE: push to `lm203688/thedish`, enable Pages, all three pages HTTP 200, thedish-ci green (run 52624081688).
+2. Create the ASC bundle ID and app record, fill metadata (read back stored lengths), price USD 3.99, availability excluding CHN, App Privacy Data Not Collected, age questionnaire truthfully, upload 8 iPhone + 6 iPad screenshots.
+3. Archive with Xcode 27 / iOS 27 SDK via GitHub Actions, poll build to VALID, bind to version 1.0, record and attach the complete-flow review video, finalize review notes, submit for review.
+4. On READY_FOR_SALE share https://apps.apple.com/app/id pending and run the Windows local backup into `TheDish`; append the final ship record and postmortem to `docs/GDD.md` section 12 and refresh the postmortem with real ASC data when available.
