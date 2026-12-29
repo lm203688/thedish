@@ -214,7 +214,8 @@ All five fixes were followed by fresh three-resolution captures, regenerated sto
 ## 11. Current status and next steps
 
 1. DONE: rules, generator, independent verifier, Godot engine, 25,868-check rules test, 70-check UI smoke, 14-screen captures at 360x640 / 360x780 / 480x640, icon, 14 store frames, 12 web shots, contact sheet, static Pages bundle, `tools/check_pages.py` PASS.
-2. PENDING: repository push and workflow confirmation; GitHub Pages live check on three URLs; App Store Connect app record, metadata, privacy, availability, archive upload, review recording, submission; final ship record and postmortem appended here; Windows local backup after READY_FOR_SALE.
+2. DONE: GitHub repository lm203688/thedish pushed (107 files, commit 6199a3da09119ad5be2eddc6051ea09c761dd4e2); GitHub Pages live at https://lm203688.github.io/thedish/ with /privacy.html and /support.html returning HTTP 200; thedish-ci workflow run 52624081688 completed success.
+3. PENDING: App Store Connect app record, metadata, privacy, availability, archive upload, review recording, submission; final ship record and postmortem appended here; Windows local backup after READY_FOR_SALE.
 
 ## 12. Final ship record and postmortem at submission
 
