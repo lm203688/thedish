@@ -215,8 +215,29 @@ All five fixes were followed by fresh three-resolution captures, regenerated sto
 
 1. DONE: rules, generator, independent verifier, Godot engine, 25,868-check rules test, 70-check UI smoke, 14-screen captures at 360x640 / 360x780 / 480x640, icon, 14 store frames, 12 web shots, contact sheet, static Pages bundle, `tools/check_pages.py` PASS.
 2. DONE: GitHub repository lm203688/thedish pushed (107 files, commit 6199a3da09119ad5be2eddc6051ea09c761dd4e2); GitHub Pages live at https://lm203688.github.io/thedish/ with /privacy.html and /support.html returning HTTP 200; thedish-ci workflow run 52624081688 completed success.
-3. PENDING: App Store Connect app record, metadata, privacy, availability, archive upload, review recording, submission; final ship record and postmortem appended here; Windows local backup after READY_FOR_SALE.
+3. DONE: App Store Connect app record 6853897543, metadata, privacy, availability (174 of 175 territories, CHN off), USD 3.99 price, 8 iPhone + 6 iPad screenshots COMPLETE, archive build 1 VALID, review recording attached COMPLETE, notes 2,855 chars, submitted 2026-12-30T00:25:37Z, version WAITING_FOR_REVIEW. Windows local backup remains pending until READY_FOR_SALE.
 
 ## 12. Final ship record and postmortem at submission
 
-To be appended when the App Store Connect submission is created. This section must list only measured facts (ASC IDs, build state, metadata read-back lengths, review attachment state, submission state and date), plus a short what-worked / what-hurt list. Any statement about player enjoyment, conversion or retention stays a hypothesis until real App Store Connect data exists.
+Measured facts at submission (2026-12-30):
+
+- ASC App Apple ID 6853897543; bundle `com.lixing.compileerrorsthedish` (resource F5J64LGTD5); SKU `thedish-ios-001`; version 1.0 `f593739b-f63f-40c6-b61b-36c302fbdccb`; appInfo `4b7f2525-4316-47b9-956d-aeb77cd12e8b`; en-US localization `d4d2d90c-9bcb-461c-b94d-44f8d95cd123`; review detail `371299f9-96e3-4e1c-abf4-6782d4ea05c4`.
+- Metadata read-back: description 2,961 chars, keywords 81, promo text 157, subtitle `Clear the Living Plate`; copyright `2026 Xing Li`; content rights `DOES_NOT_USE_THIRD_PARTY_CONTENT`; categories GAMES / GAMES_PUZZLE / GAMES_BOARD; age rating FOUR_PLUS; price USD 3.99 (price point returned 3.99); availability 175 territories, 174 available, only CHN off; App Privacy Data Not Collected published.
+- Screenshots: iPhone 6.7-inch set `2d29f84c-7279-4f50-8387-40e54079b3a6` 8 of 8 COMPLETE; iPad 12.9-inch set `470c28ba-be51-4966-b967-70baa4951359` 6 of 6 COMPLETE.
+- Archive: `lm203688/followdeck-ios` workflow `thedish-ios-archive.yml` commit 0bc0cbd7d5ee, run 52644292907 completed success at 2026-12-30T00:21:35Z; build 1 `bb994451-1395-4284-8997-344890d46470` processed VALID with min iOS 16.0 and usesNonExemptEncryption=false; bound to version 1.0 with HTTP 204.
+- Review recording: driver run `lm203688/review-lab` x11-demo run 52644441801 success, artifact 18196252347; raw capture 720x1280, 20 fps, 100.0 s with black at 0-2.7 s and 77.65-99.95 s; trimmed to 74.95 s, 979,770 bytes, md5 fde59d05d9706a4b861661a314ae1ec3; contact sheet inspected (title, Dish 01 clean solve, Dish 02 drop/undo/solve, ledger and Dish 31, daily dish, strain codex and detail, manual, settings including erase armed, title); attached as `2302ae06-5238-44fb-badb-dd26e1af89b5` state COMPLETE.
+- Review notes: 1,983 chars initial seven-part structure, extended to 2,855 chars with section 8 "Review recording" describing the attached video; demoAccountRequired=false.
+- Submission: `c0f50b5e-c738-4234-bfac-2ca429049e73`, state WAITING_FOR_REVIEW, submittedDate 2026-12-30T00:25:37.013Z; item `YzBmNTBiNWUtYzczOC00MjM0LWJmYWMtMmNhNDI5MDQ5ZTczfDZ8ODk5Mjg3ODE1`; version appStoreState and appVersionState WAITING_FOR_REVIEW.
+- Pages: https://lm203688.github.io/thedish/ , /privacy.html , /support.html all HTTP 200 at submission.
+
+What worked:
+- Reusing the proven REST order (build bind 204 -> create submission 201 -> add item 201 -> submit 200) gave a first-time WAITING_FOR_REVIEW without a single 409.
+- The review-lab Xvfb/xdotool driver exercised the real Main.tscn end to end (three clean solves, undo, ledger jump, daily dish, codex detail, settings) and gave a complete silent vertical recording in one run.
+- Measuring blackdetect before trimming avoided a 22 s black tail in the review attachment.
+
+What hurt and the concrete fix:
+- The local WinGet ffmpeg shim under Links was not runnable; call the real binary in the Gyan.FFmpeg package folder instead.
+- The archived build stayed PROCESSING about 7 polling rounds (about 2.5 min) after the workflow finished; poll `/v1/apps/{id}/builds` rather than assuming immediate VALID.
+- Screenshot verification via a nested `include=appScreenshotSets.appScreenshots` on version localizations returned 400; read each screenshot set's `/appScreenshots` endpoint instead.
+
+Player enjoyment, conversion and retention remain hypotheses until real App Store Connect data exists. Windows local backup under `TheDish` is still pending READY_FOR_SALE.
